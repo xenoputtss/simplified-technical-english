@@ -2,6 +2,7 @@
 """ste_check.py - a check tool for ASD-STE100 Simplified Technical English.
 
 This tool finds violations of the STE writing rules in text or Markdown.
+The rule numbers agree with ASD-STE100 Issue 9 (2025).
 It uses only the Python standard library.
 
 Usage:
@@ -23,6 +24,7 @@ from pathlib import Path
 ING_APPROVED = {
     "mating", "missing", "remaining",          # adjectives
     "lighting", "opening", "routing", "servicing",  # nouns
+    "something",                               # pronoun
     "during",                                  # preposition
 }
 
@@ -33,12 +35,22 @@ ING_NOT_SUFFIX = {
     "something", "bearing", "ceiling", "morning", "evening",
 }
 
-# Rule 3.2 and the dictionary: approved helping verbs are CAN, MUST, WILL.
+# Rule 3.2 and the dictionary: approved auxiliary verbs are CAN, MUST, WILL.
 BANNED_MODALS = {"should", "would", "may", "might", "shall", "ought"}
 
+# GR-3 and GR-7: pronouns that are not in the dictionary.
+GENDER_PRONOUNS = {"he", "she", "him", "her", "his", "hers", "himself", "herself"}
+
+# GR-6: Latin abbreviations.
+LATIN_ABBREVIATION = re.compile(r"\b(?:e\.g\.|i\.e\.|etc\.|et al\.|viz\.|cf\.)", re.IGNORECASE)
+
+# The dictionary gives no forms for these approved verbs.
+# Its examples use the regular forms.
+VERBS_WITH_REGULAR_FORMS = {"activate", "deactivate"}
+
 CONTRACTION = re.compile(
-    r"\b\w+n't\b|\b\w+'(?:re|ll|ve|m)\b|"
-    r"\b(?:it|that|there|what|let|who|here|he|she)'s\b",
+    r"\b\w+n['’]t\b|\b\w+['’](?:re|ll|ve|m)\b|"
+    r"\b(?:it|that|there|what|let|who|here|he|she)['’]s\b",
     re.IGNORECASE,
 )
 
@@ -66,10 +78,40 @@ BE_ING = re.compile(
     r"\b(?:is|are|was|were|be|been|am)\s+\w+ing\b", re.IGNORECASE
 )
 
+# Rule 5.3: do not put "must" before a command.
+YOU_MUST = re.compile(r"\byou\s+must\b", re.IGNORECASE)
+
 SENT_SPLIT = re.compile(r"(?<=[.!?:])\s+")
-WORDISH = re.compile(r"[A-Za-z0-9'&/’-]+")
+WORDISH = re.compile(r"[A-Za-z0-9'&/’°Ω%-]+")
+
+# Rule 8.6: a number together with its unit of measurement counts as one word.
+UNIT = (
+    r"(?:°\s?[CF]|degrees?(?:\s+(?:Celsius|Fahrenheit))?|%|percent|"
+    r"[kmµnMG]?(?:m|g|l|L|V|A|W|Hz|Pa|N|J|s|Ω)|[cd]m|mm|km|kg|mg|ml|mL|"
+    r"in\.|ft|lb|lbs|psi|bar|rpm|Nm|ohms?|volts?|amperes?|amps?|watts?|"
+    r"hertz|meters?|liters?|grams?|kilograms?|inch(?:es)?|feet|foot|"
+    r"pounds?|seconds?|minutes?|hours?|days?|weeks?|months?|years?|"
+    r"min|h|ms|a\.m\.|p\.m\.)"
+)
+NUMBER_UNIT = re.compile(r"\b\d+(?:[.,]\d+)*\s?" + UNIT + r"(?![A-Za-z])")
+
+# Rule 8.6: a proper noun or a title of two or more words counts as one word.
+PROPER_NOUN = re.compile(
+    r"(?<![.!?:]\s)(?<!^)\b[A-Z][a-z][A-Za-z0-9'’-]*"
+    r"(?:\s+(?:of|and|the|for|de)\s+[A-Z][a-z][A-Za-z0-9'’-]*|\s+[A-Z][a-z][A-Za-z0-9'’-]*)+"
+)
+
+# Words that end in "ed" or "en" but are not past participles.
+NOT_PARTICIPLE = {
+    "red", "need", "speed", "feed", "seed", "bed", "hundred", "left",
+    "open", "green", "even", "seven", "ten", "eleven", "screen", "oxygen",
+    "nitrogen", "hydrogen", "kitchen", "garden", "sudden", "wooden", "golden",
+}
+
+SAFETY_START = re.compile(r"^\s*(?:\*\*)?(?:WARNING|CAUTION|DANGER)\b", re.IGNORECASE)
 
 LIMITS = {"procedural": 20, "descriptive": 25, "mixed": 25}
+NOTE_START = re.compile(r"^\s*(?:\*\*)?NOTE\b", re.IGNORECASE)
 
 
 # ---------------------------------------------------------------- helpers
@@ -90,11 +132,13 @@ def strip_markdown(text):
 def count_words(sentence):
     """Count words with the STE conventions of section 8.
 
-    A number, an identifier, a hyphenated group, and text in
-    parentheses each count as one word.
+    A number, a number with its unit, an identifier, a proper noun,
+    a hyphenated group, and text in parentheses each count as one word.
     """
     s = re.sub(r"\([^)]*\)", " PAREN ", sentence)   # rule 8.5
     s = re.sub(r"\*\*|\*|__|_|#+", " ", s)          # markdown marks
+    s = NUMBER_UNIT.sub(" NUMBER ", s)              # rule 8.6
+    s = PROPER_NOUN.sub(" NAME ", s)                # rule 8.6
     tokens = WORDISH.findall(s)                     # hyphenated group = 1 (rule 8.7)
     return len(tokens)
 
@@ -110,26 +154,31 @@ def iter_sentences(block):
 def load_word_list(path):
     """Read word-list.md and return the set of approved word forms."""
     approved = set()
-    line_re = re.compile(r"^([A-Z][A-Z' -]*[A-Z])\s+\((\w+(?:, \w+)*)\)(?:\s+\[(.*)\])?")
+    line_re = re.compile(
+        r"^([A-Z][A-Z' .-]*[A-Z]|[A-Z])\s+\((\w+(?:, \w+)*)\)(?:\s+\[(.*)\])?\s*$"
+    )
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         m = line_re.match(line)
         if not m:
             continue
-        head, _pos, forms = m.groups()
-        for w in head.split():
+        head, pos, forms = m.groups()
+        for w in re.findall(r"[A-Z'-]+", head):
             approved.add(w.lower())
         if forms:
             for f in forms.split(","):
                 for w in f.strip().split():
                     approved.add(w.lower())
-        # plurals of nouns (rule: plural of a countable noun is approved)
-        if "(n)" in line:
-            word = head.lower()
+        word = head.lower()
+        # plurals of nouns (the plural of a countable noun is approved)
+        if pos == "n":
             approved.add(word + "s")
             if word.endswith(("s", "x", "ch", "sh")):
                 approved.add(word + "es")
             if word.endswith("y") and word[-2:-1] not in "aeiou":
                 approved.add(word[:-1] + "ies")
+        if pos == "v" and word in VERBS_WITH_REGULAR_FORMS:
+            approved.add(word + "s")
+            approved.add(word + ("d" if word.endswith("e") else "ed"))
     return approved
 
 
@@ -148,17 +197,30 @@ class Report:
         self.warnings.append((loc, rule, msg))
 
 
-def check_sentence(sent, mode, report, loc):
-    limit = LIMITS[mode]
+def check_length(sent, mode, report, loc, head):
     n = count_words(sent)
-    head = sent if len(sent) <= 60 else sent[:57] + "..."
     if n > 25:
-        report.error(loc, "5.1/6.3", f"sentence has {n} words (max {limit}): \"{head}\"")
+        report.error(loc, "5.1/6.3", f"sentence has {n} words (max {LIMITS[mode]}): \"{head}\"")
     elif n > 20:
         if mode == "procedural":
             report.error(loc, "5.1", f"sentence has {n} words (max 20): \"{head}\"")
         elif mode == "mixed":
             report.warn(loc, "5.1", f"sentence has {n} words (max 20 if procedural): \"{head}\"")
+
+
+def last_word(match):
+    """Return the last word of a regex match, in lowercase."""
+    return match.group(0).split()[-1].lower()
+
+
+def check_sentence(sent, mode, report, loc, safety=False):
+    head = sent if len(sent) <= 60 else sent[:57] + "..."
+    check_length(sent, mode, report, loc, head)
+
+    # rule 8.5: text in parentheses also counts as a different sentence
+    for inner in re.findall(r"\(([^)]*)\)", sent):
+        if count_words(inner) > LIMITS[mode]:
+            report.error(loc, "8.5", f"text in parentheses has more than {LIMITS[mode]} words: \"({inner[:50]}...\"")
 
     if ";" in sent:
         report.error(loc, "8.1", f"semicolon found: \"{head}\". Write two sentences.")
@@ -168,11 +230,11 @@ def check_sentence(sent, mode, report, loc):
         report.error(loc, "4.2", f"contraction \"{m.group(0)}\": write the full words.")
 
     m = HAVE_PARTICIPLE.search(sent)
-    if m:
-        report.error(loc, "3.4", f"helping verb structure \"{m.group(0)}\": use the simple past tense.")
+    if m and last_word(m) not in NOT_PARTICIPLE:
+        report.error(loc, "3.4", f"auxiliary verb construction \"{m.group(0)}\": use the simple past tense.")
 
     m = COMPLEX_PASSIVE.search(sent)
-    if m:
+    if m and last_word(m) not in NOT_PARTICIPLE:
         report.error(loc, "3.4", f"complex passive \"{m.group(0)}\": make the sentence active.")
 
     m = PASSIVE_BY.search(sent)
@@ -185,6 +247,13 @@ def check_sentence(sent, mode, report, loc):
         if tail not in ING_APPROVED:
             report.error(loc, "3.5", f"progressive form \"{m.group(0)}\": use a simple tense.")
 
+    m = LATIN_ABBREVIATION.search(sent)
+    if m:
+        report.warn(loc, "GR-6", f"Latin abbreviation \"{m.group(0)}\": use English words, for example \"for example\".")
+
+    if mode == "procedural" and YOU_MUST.search(sent) and not safety:
+        report.warn(loc, "5.3", "\"you must\": use the imperative, unless the instruction is important for safety.")
+
     for word in re.findall(r"[A-Za-z-]+", sent):
         lw = word.lower()
         if lw in BANNED_MODALS:
@@ -194,12 +263,14 @@ def check_sentence(sent, mode, report, loc):
                 f"(possibility), \"will\" (future), or remove it.",
             )
         elif lw == "could":
-            report.warn(loc, "3.2", "\"could\" is approved only as the past tense of \"can\".")
+            report.warn(loc, "3.2", "\"could\" is only the past tense of \"can\". Do not use it to show possibility.")
+        elif lw in GENDER_PRONOUNS and not word.isupper():
+            report.warn(loc, "GR-7", f"\"{word}\" is not an approved pronoun. Use neutral words.")
         elif lw.endswith("ing") and len(lw) > 4 and not word.isupper():
             if lw not in ING_APPROVED and lw not in ING_NOT_SUFFIX:
                 report.warn(
                     loc, "3.5",
-                    f"\"{word}\": an \"-ing\" form is permitted only in a technical name.",
+                    f"\"{word}\": an \"-ing\" form is permitted only in a technical noun.",
                 )
 
 
@@ -216,11 +287,15 @@ def check_vocab(text, report, approved):
 
 
 def check_paragraph(par, mode, report, loc, approved):
+    # rule 5.5: a note obeys the rules for descriptive text (max 25 words)
+    if NOTE_START.match(par) and mode == "procedural":
+        mode = "descriptive"
+    safety = bool(SAFETY_START.match(par))
     sents = list(iter_sentences(par))
     if len(sents) > 6:
         report.error(loc, "6.6", f"paragraph has {len(sents)} sentences (max 6).")
     for s in sents:
-        check_sentence(s, mode, report, loc)
+        check_sentence(s, mode, report, loc, safety)
     if approved:
         check_vocab(par, report, approved)
 
@@ -286,7 +361,7 @@ def main():
     if report.unknown:
         words = sorted(report.unknown, key=report.unknown.get, reverse=True)
         print(f"\nCHECK   {len(words)} words are not in the approved word list.")
-        print("        Each must be an approved technical name or technical verb:")
+        print("        Each must be an approved technical noun or technical verb:")
         for chunk in [words[i:i + 10] for i in range(0, len(words), 10)]:
             print("        " + ", ".join(chunk))
 

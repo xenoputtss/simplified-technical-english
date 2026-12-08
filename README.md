@@ -24,9 +24,9 @@ Text after the change:
 | File | Function |
 |---|---|
 | `SKILL.md` | The primary instructions for the LLM |
-| `references/writing-rules.md` | The 53 writing rules, with examples |
-| `references/word-list.md` | The 869 approved words |
-| `references/substitutions.md` | Replacements for frequent unapproved words |
+| `references/writing-rules.md` | The 53 writing rules and 8 general recommendations, with examples |
+| `references/word-list.md` | The approved words of the dictionary |
+| `references/substitutions.md` | Replacements for frequent unapproved words, and the technical categories |
 | `examples/before-after.md` | Examples of text before and after the change |
 | `scripts/ste_check.py` | A check tool for the STE rules |
 | `NOTICE.md` | Copyright information |
@@ -35,7 +35,7 @@ Text after the change:
 
 1. Clone this repository into your skills folder:
 
-       git clone https://github.com/0xpili/simplified-technical-english.git ~/.claude/skills/simplified-technical-english
+       git clone https://github.com/xenoputtss/simplified-technical-english.git ~/.claude/skills/simplified-technical-english
 
 2. Tell Claude to write or examine technical text in STE.
 3. Claude finds the skill and obeys the rules.
@@ -61,7 +61,8 @@ The tool finds these errors:
 - Sentences that have too many words
 - Paragraphs that have more than six sentences
 - Verb forms that are not approved, and the passive voice
-- Semicolons, contractions, and unapproved helping verbs
+- Semicolons, contractions, and unapproved auxiliary verbs
+- Latin abbreviations and the pronouns "he" and "she"
 - Words that are not in the approved word list.
 
 The tool uses only Python 3. The tool shows each error and its rule number.
@@ -76,7 +77,11 @@ This skill cannot make sure that your text obeys the official specification full
 
 ## Source and copyright
 
-The source of this skill is ASD-STE100 Issue 7 (2017).
+The source of this skill is ASD-STE100 Issue 9 (January 2025).
+
+This repository is a fork of https://github.com/0xpili/simplified-technical-english.
+The source of that skill is Issue 7 (2017).
+
 ASD releases new issues of the specification.
 You can get the specification free of charge from https://www.asd-ste100.org.
 The dictionary of ASD-STE100 is the property of ASD. Refer to `NOTICE.md`.
