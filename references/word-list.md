@@ -1,6 +1,6 @@
 # STE approved words
 
-This list gives the approved words of the ASD-STE100 dictionary (Issue 7).
+This list gives the approved words of the ASD-STE100 dictionary (Issue 9, 2025).
 Each line shows one word, its part of speech, and its approved forms.
 This list does not give the approved meanings or the approved examples.
 The dictionary is the property of ASD. Refer to NOTICE.md.
@@ -9,20 +9,33 @@ Format: `WORD (part of speech) [approved forms]`
 
 Parts of speech: v = verb, n = noun, adj = adjective, adv = adverb,
 prep = preposition, pron = pronoun, conj = conjunction, art = article.
+The dictionary gives no part of speech for FOR EXAMPLE. This list shows it as (phrase).
 
 Rules for this list:
 - Use a word only as the part of speech that this list gives.
 - Use only the verb forms and the comparative forms that this list gives.
+- The forms of a verb are: the simple present tense, the simple past tense, and the past participle.
+- If a verb has no past participle in this list, do not use a past participle for that verb.
 - The plural of an approved countable noun is also approved.
+- You can make the comparative of other adjectives and adverbs with MORE and MOST.
 - Each approved word has a narrow approved meaning in the dictionary. If you are not sure, use a more simple word.
-- A word that is not in this list is permitted only as a technical name or a technical verb. Refer to `substitutions.md`.
+- A word that is not in this list is permitted only as a technical noun or a technical verb. Refer to `substitutions.md`.
+
+Notes about the forms:
+- The dictionary gives no forms for ACTIVATE and DEACTIVATE. Its example shows the form ACTIVATES.
+- BE, BECOME, CAN, COME, COME ON, GET, GO, GO OFF, HAVE, PUT, PUT ON, STAY, and WILL have no other verb forms.
+- Do not use COULD to show that something is possible. Use CAN.
+- MATTE is a second spelling of MATT.
 
 ## Word count
 
-This list has 869 approved words.
+This list has 879 entries.
+The dictionary of Issue 9 gives a total of 875 approved words.
 
 ## A
 
+A (art)
+ABOUT (prep)
 ABOVE (prep)
 ABRASIVE (adj)
 ABSORB (v) [ABSORBS, ABSORBED, ABSORBED]
@@ -34,6 +47,8 @@ ACCIDENTALLY (adv)
 ACCURATE (adj)
 ACCURATELY (adv)
 ACROSS (prep)
+ACTIVATE (v)
+ACTIVE (adj)
 ADAPT (v) [ADAPTS, ADAPTED, ADAPTED]
 ADD (v) [ADDS, ADDED, ADDED]
 ADJACENT (adj)
@@ -73,13 +88,12 @@ APPROVAL (n)
 APPROVED (adj)
 APPROXIMATE (adj)
 APPROXIMATELY (adv)
-ARE (v)
 AREA (n)
 ARM (v) [ARMS, ARMED, ARMED]
 AROUND (prep)
 ARROW (n)
 AS (prep)
-AS….AS (conj)
+AS ... AS (conj)
 ASSEMBLE (v) [ASSEMBLES, ASSEMBLED, ASSEMBLED]
 ASSEMBLY (n)
 AT (prep)
@@ -110,8 +124,6 @@ BEHIND (prep)
 BELOW (prep)
 BEND (n)
 BEND (v) [BENDS, BENT, BENT]
-BEST (adj)
-BETTER (adj)
 BETWEEN (prep)
 BLEED (v) [BLEEDS, BLED, BLED]
 BLOCKAGE (n)
@@ -167,11 +179,13 @@ COIL (n)
 COLD (adj) [COLDER, COLDEST]
 COLLECT (v) [COLLECTS, COLLECTED, COLLECTED]
 COLOR (n)
-COME (v) [COMES, CAME, COME]
-COME ON (v) [COMES ON, CAME ON, COME ON]
+COME (v) [COMES, CAME]
+COME ON (v) [COMES ON, CAME ON]
+COMMUNICATION (n)
 COMPARE (v) [COMPARES, COMPARED, COMPARED]
 COMPATIBLE (adj)
 COMPLETE (v) [COMPLETES, COMPLETED, COMPLETED]
+COMPLETED (adj)
 COMPONENT (n)
 COMPRESS (v) [COMPRESSES, COMPRESSED, COMPRESSED]
 CONCENTRATION (n)
@@ -182,6 +196,7 @@ CONNECT (v) [CONNECTS, CONNECTED, CONNECTED]
 CONNECTION (n)
 CONSTANT (adj)
 CONSTANTLY (adv)
+CONTACT (v) [CONTACTS, CONTACTED, CONTACTED]
 CONTAIN (v) [CONTAINS, CONTAINED, CONTAINED]
 CONTAINER (n)
 CONTAMINATION (n)
@@ -199,14 +214,8 @@ CORRECT (adj)
 CORRECT (v) [CORRECTS, CORRECTED, CORRECTED]
 CORRECTION (n)
 CORRECTLY (adv)
-COUNT (v) [COUNTS, COUNTED, COUNTED COUNTERCLOCK]
-
-## W
-
-WISE (adv)
-
-## C
-
+COUNT (v) [COUNTS, COUNTED, COUNTED]
+COUNTERCLOCKWISE (adv)
 CURVE (n)
 CUT (v) [CUTS, CUT, CUT]
 CYCLE (n)
@@ -218,10 +227,12 @@ DAMAGED (adj)
 DANGEROUS (adj)
 DATA (n)
 DATE (n)
+DEACTIVATE (v)
 DECISION (n)
 DECREASE (v) [DECREASES, DECREASED, DECREASED]
 DEDICATED (adj)
 DE-ENERGIZE (v) [DE-ENERGIZES, DE-ENERGIZED, DE-ENERGIZED]
+DEEP (adj) [DEEPER, DEEPEST]
 DEFECTIVE (adj)
 DEFLATE (v) [DEFLATES, DEFLATED, DEFLATED]
 DEFUEL (v) [DEFUELS, DEFUELED, DEFUELED]
@@ -242,7 +253,7 @@ DIRECTION (n)
 DIRECTLY (adv)
 DIRTY (adj) [DIRTIER, DIRTIEST]
 DISARM (v) [DISARMS, DISARMED, DISARMED]
-DISASSEMBLE (v)
+DISASSEMBLE (v) [DISASSEMBLES, DISASSEMBLED, DISASSEMBLED]
 DISCARD (v) [DISCARDS, DISCARDED, DISCARDED]
 DISCONNECT (v) [DISCONNECTS, DISCONNECTED, DISCONNECTED]
 DISENGAGE (v) [DISENGAGES, DISENGAGED, DISENGAGED]
@@ -254,16 +265,10 @@ DOWN (adj)
 DOWN (adv)
 DOWN (prep)
 DOWNSTREAM (adj)
-DOWNSTREAM (adv) [DOWNSTREAM]
-
-## O
-
-OF (prep)
-
-## D
-
+DOWNSTREAM (adv)
+DOWNSTREAM OF (prep)
 DRAIN (v) [DRAINS, DRAINED, DRAINED]
-DRINK (v) [DRINKS, DRANK, DRUNK]
+DRINK (v) [DRINKS, DRANK]
 DROP (n)
 DRY (adj) [DRIER, DRIEST]
 DRY (v) [DRIES, DRIED, DRIED]
@@ -273,24 +278,20 @@ DURING (prep)
 
 EACH (adj)
 EACH (pron)
+EACH OTHER (pron)
 EASILY (adv)
 EASY (adj) [EASIER, EASIEST]
-EAT (v) [EATS, ATE, EATEN]
+EAT (v) [EATS, ATE]
 EDGE (n)
 EFFECT (n)
 EJECT (v) [EJECTS, EJECTED, EJECTED]
 ELECTRIC (adj)
 ELECTRICAL (adj)
-ELECTRICALLY (adv) [ELECTRO-]
-
-## M
-
-MAGNETIC (adj) [ELECTRO-]
-MAGNETICALLY (adv)
-
-## E
-
+ELECTRICALLY (adv)
+ELECTROMAGNETIC (adj)
+ELECTROMAGNETICALLY (adv)
 ELECTRONIC (adj)
+ELECTRONICALLY (adv)
 EMERGENCY (n)
 EMPTY (adj)
 END (n)
@@ -328,7 +329,7 @@ FALL (v) [FALLS, FELL, FALLEN]
 FAR (adj) [FARTHER, FARTHEST]
 FAST (adj) [FASTER, FASTEST]
 FEATHER (v) [FEATHERS, FEATHERED, FEATHERED]
-FEEL (v) [FEELS FELT, FELT]
+FEEL (v) [FEELS, FELT, FELT]
 FILL (v) [FILLS, FILLED, FILLED]
 FILTERED (adj)
 FIND (v) [FINDS, FOUND, FOUND]
@@ -352,6 +353,7 @@ FLUSH (v) [FLUSHES, FLUSHED, FLUSHED]
 FOLD (v) [FOLDS, FOLDED, FOLDED]
 FOLLOW (v) [FOLLOWS, FOLLOWED, FOLLOWED]
 FOR (prep)
+FOR EXAMPLE (phrase)
 FORWARD (adj)
 FORWARD (adv)
 FORWARD OF (prep)
@@ -365,7 +367,6 @@ FRONT (adj)
 FRONT (n)
 FULL (adj) [FULLER, FULLEST]
 FULLY (adv)
-FUME (n)
 FUNCTION (n)
 
 ## G
@@ -375,8 +376,8 @@ GENERAL (adj)
 GET (v) [GETS, GOT]
 GIVE (v) [GIVES, GAVE, GIVEN]
 GLOSSY (adj) [GLOSSIER, GLOSSIEST]
-GO (v) [GOES, WENT, GONE]
-GO OFF (v) [GOES OFF, WENT OFF, GONE OFF]
+GO (v) [GOES, WENT]
+GO OFF (v) [GOES OFF, WENT OFF]
 GOOD (adj) [BETTER, BEST]
 GRADUALLY (adv)
 GROOVE (n)
@@ -445,14 +446,8 @@ INSTRUCTION (n)
 INSTRUMENT (n)
 INSULATION (n)
 INTENSITY (n)
-INTERCHANGE (v)
-
-## C
-
-CHANGEABLE (adj)
-
-## I
-
+INTERCHANGE (v) [INTERCHANGES, INTERCHANGED, INTERCHANGED]
+INTERCHANGEABLE (adj)
 INTERFACE (n)
 INTERMITTENT (adj)
 INTERMITTENTLY (adv)
@@ -460,9 +455,9 @@ INTERNAL (adj)
 INTERNALLY (adv)
 INTERVAL (n)
 INTO (prep)
+INVESTIGATION (n)
 IRREGULAR (adj)
 IRREGULARLY (adv)
-IS (v)
 ISOLATE (v) [ISOLATES, ISOLATED, ISOLATED]
 IT (pron)
 ITEM (n)
@@ -494,7 +489,7 @@ LEAKAGE (n)
 LEFT (adj)
 LENGTH (n)
 LESS (adj)
-LET (v) [LETS, LET, LET]
+LET (v) [LETS, LET]
 LEVEL (adj)
 LEVEL (n)
 LIFE (n)
@@ -513,9 +508,9 @@ LOCAL (adj)
 LOCALLY (adv)
 LOCATION (n)
 LOCK (v) [LOCKS, LOCKED, LOCKED]
-LOCK ON (v) [LOCKS ON, LOCKED ON, LOCKED ON]
 LONG (adj) [LONGER, LONGEST]
 LONGITUDINAL (adj)
+LONGITUDINALLY (adv)
 LOOK (v) [LOOKS, LOOKED, LOOKED]
 LOOP (n)
 LOOSE (adj)
@@ -542,7 +537,7 @@ MARK (n)
 MASS (n)
 MATERIAL (n)
 MATING (adj)
-MATT (adj)
+MATT (adj) [MATTE]
 MAXIMUM (adj)
 MAXIMUM (n)
 MEASURE (v) [MEASURES, MEASURED, MEASURED]
@@ -567,14 +562,16 @@ MODERATELY (adv)
 MOIST (adj)
 MOMENTARILY (adv)
 MONITOR (v) [MONITORS, MONITORED, MONITORED]
-MOOR (v) [MOORS, MOORED]
+MOOR (v) [MOORS, MOORED, MOORED]
 MORE (adj)
 MORE (adv)
 MOST (adj)
+MOST (adv)
 MOVABLE (adj)
 MOVE (v) [MOVES, MOVED, MOVED]
 MOVEMENT (n)
 MUCH (adj) [MORE, MOST]
+MUCH (adv)
 MULTIPLY (v) [MULTIPLIES, MULTIPLIED, MULTIPLIED]
 MUST (v)
 
@@ -585,7 +582,7 @@ NEAR (adj) [NEARER, NEAREST]
 NEAR (prep)
 NECESSARY (adj)
 NEUTRAL (adj)
-NEW (adj) [NEW, NEWEST]
+NEW (adj) [NEWER, NEWEST]
 NEXT (adj)
 NO (adj)
 NO (adv)
@@ -600,7 +597,7 @@ NUMBER (n)
 
 OBEY (v) [OBEYS, OBEYED, OBEYED]
 OBJECT (n)
-OCCUR (v) [OCCURS OCCURRED]
+OCCUR (v) [OCCURS, OCCURRED]
 OF (prep)
 OFF (adj)
 OFF (adv)
@@ -623,6 +620,7 @@ OPTIONAL (adj)
 OR (conj)
 OTHER (adj)
 OTHER (pron)
+OUT (adj)
 OUT (adv)
 OUT OF (prep)
 OUTBOARD (adj)
@@ -631,7 +629,6 @@ OUTBOARD OF (prep)
 OUTDOORS (adv)
 OUTER (adj)
 OUTPUT (n)
-OVER (prep)
 OVERBOARD (adv)
 OVERLAP (n)
 OVERRIDE (v) [OVERRIDES, OVERRODE, OVERRIDDEN]
@@ -669,8 +666,11 @@ POSSIBLY (adv)
 PRECAUTION (n)
 PRECISION (n)
 PREPARE (v) [PREPARES, PREPARED, PREPARED]
+PRESSURIZATION (n)
 PRESSURIZE (v) [PRESSURIZES, PRESSURIZED, PRESSURIZED]
 PREVENT (v) [PREVENTS, PREVENTED, PREVENTED]
+PREVIOUS (adj)
+PREVIOUSLY (adv)
 PRIMARY (adj)
 PROBLEM (n)
 PROCEDURE (n)
@@ -678,10 +678,11 @@ PROPERTY (n)
 PROPORTION (n)
 PROTECTION (n)
 PROTECTIVE (adj)
+PROTRUDE (v) [PROTRUDES, PROTRUDED, PROTRUDED]
 PULL (v) [PULLS, PULLED, PULLED]
 PUSH (v) [PUSHES, PUSHED, PUSHED]
-PUT (v) [PUTS, PUT, PUT]
-PUT ON (v) [PUTS ON, PUT ON, PUT ON]
+PUT (v) [PUTS, PUT]
+PUT ON (v) [PUTS ON, PUT ON]
 
 ## Q
 
@@ -706,7 +707,7 @@ RECEIVE (v) [RECEIVES, RECEIVED, RECEIVED]
 RECESS (n)
 RECOMMEND (v) [RECOMMENDS, RECOMMENDED, RECOMMENDED]
 RECORD (v) [RECORDS, RECORDED, RECORDED]
-RECYCLE (v)
+RECYCLE (v) [RECYCLES, RECYCLED, RECYCLED]
 REFER (v) [REFERS, REFERRED, REFERRED]
 REFLECTION (n)
 REFUEL (v) [REFUELS, REFUELED, REFUELED]
@@ -753,7 +754,7 @@ SEAL (n)
 SEAL (v) [SEALS, SEALED, SEALED]
 SECONDARY (adj)
 SEE (v) [SEES, SAW, SEEN]
-SELECT (v)
+SELECT (v) [SELECTS, SELECTED, SELECTED]
 SELECTION (n)
 SEMICIRCULAR (adj)
 SEND (v) [SENDS, SENT, SENT]
@@ -917,14 +918,8 @@ UNIT (n)
 UNKNOWN (adj)
 UNLESS (conj)
 UNLOCK (v) [UNLOCKS, UNLOCKED, UNLOCKED]
-
-## T
-
-TORILY (adv) [UNSATISFAC-]
-TORY (adj)
-
-## U
-
+UNSATISFACTORILY (adv)
+UNSATISFACTORY (adj)
 UNSERVICEABLE (adj)
 UNTIL (conj)
 UNTIL (prep)
@@ -957,19 +952,17 @@ VOLUME (n)
 
 ## W
 
-WAIT (v)
-WALK (v) [WALKS, WALKED; WALKED]
+WAIT (v) [WAITS, WAITED, WAITED]
+WALK (v) [WALKS, WALKED, WALKED]
+WANT (v) [WANTS, WANTED, WANTED]
 WARM (adj)
-WAS (v)
 WE (pron)
 WEAK (adj) [WEAKER, WEAKEST]
 WEAR (v) [WEARS, WORE, WORN]
 WEATHER (n)
 WEIGH (v) [WEIGHS, WEIGHED, WEIGHED]
 WEIGHT (n)
-WENT (v)
-WERE (v)
-WET (adj)
+WET (adj) [WETTER, WETTEST]
 WHEN (conj)
 WHERE (conj)
 WHICH (pron)
@@ -982,8 +975,6 @@ WIND (v) [WINDS, WOUND, WOUND]
 WITH (prep)
 WITHOUT (prep)
 WORK (n)
-WORSE (adj)
-WORST (adj)
 WRITE (v) [WRITES, WROTE, WRITTEN]
 
 ## Y
@@ -991,4 +982,3 @@ WRITE (v) [WRITES, WROTE, WRITTEN]
 YES (adv)
 YOU (pron)
 YOUR (adj)
-
